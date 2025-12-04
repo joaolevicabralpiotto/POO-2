@@ -1,5 +1,3 @@
-// João Levi Cabral Piotto - a2706997
-
 import control.LivrariaControl;
 
 public class Principal {
@@ -8,36 +6,36 @@ public class Principal {
         LivrariaControl control = new LivrariaControl();
         boolean rodando = true;
 
-
         while (rodando) {
 
-        int opcao = control.getView().exibirMenuPrincipal();
 
-        switch (opcao) {
+            int opcao = control.getView().exibirMenuPrincipal(); //Reflexividade
+
+            switch (opcao) {
                 case 1:
                     control.processarCadastroProduto();
-                break;
+                    break;
                 case 2:
                     control.processarCadastroCliente();
-                break;
+                    break;
                 case 3:
                     control.processarCadastroFuncionario();
-                break;
+                    break;
                 case 4:
                     control.processarListagemProdutos();
-                break;
+                    break;
                 case 5:
                     control.processarVenda();
-                break;
+                    break;
                 case 6:
                     control.processarListagemTransacoes();
-                break;
+                    break;
                 case 0:
                     rodando = false;
-                    control.getView().exibirMensagem("SAINDO DO SISTEMA");
-                break;
+                    control.getView().exibirMensagem("SAINDO DO SISTEMA");  //Reflexividade
+                    break;
                 default:
-                    control.getView().exibirMensagem("OPCAO INVALIDA!. TENTE NOVAMENTE");
+                    control.getView().exibirMensagem("OPCAO INVALIDA!. TENTE NOVAMENTE...");  //Reflexividade
             }
         }
     }

@@ -4,7 +4,7 @@ package model;
 
 import exception.EstoqueInsuficienteException;
 
-public abstract class Produtos implements Detalhavel{
+public abstract class Produtos{
     private String titulo;
     private int numPaginas;
     private int idProdutos;
@@ -66,12 +66,6 @@ public abstract class Produtos implements Detalhavel{
         this.estoque = estoque;
     }
 
-    //sobrescrita
-    public String obterDetalhes() {
-        return "ID: " + this.idProdutos +
-                "\nTITULO (String): " + this.titulo +
-                "\nPRECO (Double): R$ " + String.format("%.2f", this.preco) +
-                "\nESTOQUE (Int): " + this.estoque + " UN.";
-    }
+
 
 }

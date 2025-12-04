@@ -11,14 +11,6 @@ public class Hq extends Produtos{
         this.volume = 0;
     }
 
-    //sobrescrita
-    public String obterDetalhes() {
-        String detalhesComuns = super.obterDetalhes();
-        return detalhesComuns +
-                "\nILUSTRADOR: " + this.ilustrador +
-                "\nVOLUME: " + this.volume;
-    }
-
     public String getIlustrador() {
         return ilustrador;
     }

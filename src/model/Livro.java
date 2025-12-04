@@ -11,13 +11,6 @@ public class Livro extends Produtos{
         this.editora = "";
     }
 
-    //sobrescrita
-    public String obterDetalhes() {
-        String detalhesComuns = super.obterDetalhes();
-        return detalhesComuns +
-                "\nAUTOR (String): " + this.autor +
-                "\nEDITORA (String): " + this.editora;
-    }
 
     public String getAutor() {
         return autor;

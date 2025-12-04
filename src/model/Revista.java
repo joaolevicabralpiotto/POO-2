@@ -13,14 +13,6 @@ public class Revista extends Produtos{
         this.mesPublicacao = "";
     }
 
-    //sobrescrita
-    public String obterDetalhes() {
-        String detalhesComuns = super.obterDetalhes();
-        return detalhesComuns +
-                "\nEDITORA: " + this.editora +
-                "\nEDICAO: " + this.edicao;
-    }
-
     public String getEditora() {
 
         return editora;

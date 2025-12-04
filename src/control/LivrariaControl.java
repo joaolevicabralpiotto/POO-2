@@ -80,25 +80,45 @@ public class LivrariaControl {
 
     public void processarVenda() {
         if (catalogo.isEmpty() || clientes.isEmpty() || funcionarios.isEmpty()) {
-            view.exibirMensagem("ERRO: É PRECISO TER PELO MENOS 1 FUNCIONARIO, 1 CLIENTE E 1 PRODUTO PARA REALIZAR A VENDA.");
+            view.exibirMensagem("ERRO: É PRECISO TER PELO MENOS 1 FUNCIONARIO, 1 CLIENTE E 1 PRODUTO.");
             return;
         }
 
         try {
             Transacao novaTransacao = new Transacao();
 
-            novaTransacao.setCliente(clientes.get(0));
-            novaTransacao.setFuncionario(funcionarios.get(0));
+
+            view.exibirListaClientes(clientes);
+            int idCliente = view.obterIdClienteParaVenda();
+            Cliente clienteSelecionado = buscarCliente(idCliente);
+
+            if (clienteSelecionado == null) {
+                view.exibirMensagem("CLIENTE NAO ENCONTRADO! VENDA CANCELADA.");
+                return;
+            }
+            novaTransacao.setCliente(clienteSelecionado);
+
+
+            view.exibirListaFuncionarios(funcionarios);
+            int idFuncionario = view.obterIdFuncionarioParaVenda();
+            Funcionario funcionarioSelecionado = buscarFuncionario(idFuncionario);
+
+            if (funcionarioSelecionado == null) {
+                view.exibirMensagem("FUNCIONARIO NAO ENCONTRADO! VENDA CANCELADA.");
+                return;
+            }
+            novaTransacao.setFuncionario(funcionarioSelecionado);
+
 
             boolean continuarAdicionando = true;
             while (continuarAdicionando) {
+
 
                 view.exibirListaDosProdutos(catalogo);
                 int idProduto = view.obterIdDoProdutoParaVenda();
                 int quantidade = view.obterQuantidadeParaAsVendas();
 
                 Produtos produtoEscolhido = buscarProduto(idProduto);
-
                 produtoEscolhido.atualizarEstoque(quantidade);
 
                 ItemVenda item = new ItemVenda();
@@ -107,7 +127,6 @@ public class LivrariaControl {
                 novaTransacao.adicionarItem(item);
 
                 view.exibirMensagem("ITEM ADICIONADO COM SUCESSO!");
-
                 continuarAdicionando = view.confirmarUmNovoItem();
             }
 
@@ -115,29 +134,25 @@ public class LivrariaControl {
                 novaTransacao.calcularTotal();
                 novaTransacao.setIdTransacao(transacoes.size() + 1);
                 transacoes.add(novaTransacao);
-
                 view.exibirMensagem(String.format("VENDA FINALIZADA! VALOR: R$%.2f", novaTransacao.getValorTotal()));
             } else {
                 view.exibirMensagem("VENDA CANCELADA, NENHUM ITEM FOI ADICIONADO.");
             }
 
         } catch (EstoqueInsuficienteException e) {
-            String detalhe = "O PRODUTO '" + e.getTituloProduto() + "' POSSUI APENAS " + e.getEstoqueDisponivel() + " UNIDADES DISPONIVEIS.";
-            view.exibirMensagem("ESTOQUE INSUFICIENTE", detalhe);
 
+            view.exibirMensagem("ESTOQUE INSUFICIENTE", "O PRODUTO '" + e.getTituloProduto() + "' POSSUI APENAS " + e.getEstoqueDisponivel() + " UNIDADES.");
         } catch (ProdutoNaoEncontradoException e) {
-            String detalhe = "NAO FOI ENCONTRADO NENHUM PRODUTO COM ESSE IDENTIFICADOR: '" + e.getIdentificadorBuscado() + "'.";
-            view.exibirMensagem("PRODUTO NAO ENCONTRADO", detalhe);
-
+            view.exibirMensagem("PRODUTO NAO ENCONTRADO", "ID BUSCADO: " + e.getIdentificadorBuscado());
         } catch (Exception e) {
-            view.exibirMensagem("OCORREU UM ERRO INESPERADO: " + e.getMessage());
+            view.exibirMensagem("ERRO INESPERADO: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
 
-   //sobrecarga
-    public Produtos buscarProduto(int id) throws ProdutoNaoEncontradoException {
+
+    public Produtos buscarProduto(int id) throws ProdutoNaoEncontradoException {     //sobrecarga
         for (Produtos p : catalogo) {
             if (p.getIdProdutos() == id) {
                 return p;
@@ -146,8 +161,8 @@ public class LivrariaControl {
         throw new ProdutoNaoEncontradoException(id);
     }
 
-    //sobrecarga
-    public Produtos buscarProduto(String titulo) throws ProdutoNaoEncontradoException {
+
+    public Produtos buscarProduto(String titulo) throws ProdutoNaoEncontradoException {   //sobrecarga
         for (Produtos p : catalogo) {
             if (p.getTitulo().equalsIgnoreCase(titulo)) {
                 return p;
@@ -155,5 +170,25 @@ public class LivrariaControl {
         }
         throw new ProdutoNaoEncontradoException(titulo);
     }
+
+
+    private Cliente buscarCliente(int id) {
+        for (Cliente c : clientes) {
+            if (c.getIdCliente() == id) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    private Funcionario buscarFuncionario(int id) {
+        for (Funcionario f : funcionarios) {
+            if (f.getIdFuncionario() == id) {
+                return f;
+            }
+        }
+        return null;
+    }
+
 }
 

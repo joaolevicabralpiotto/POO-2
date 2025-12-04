@@ -22,18 +22,17 @@ public class LivrariaView {
         System.out.println("5 - Realizar Venda");
         System.out.println("6 - Listar Transações");
         System.out.println("0 - Sair do Sistema");
-        System.out.print("\nEscolha uma Opção: ");
-        int opcao = scanner.nextInt();
-        scanner.nextLine();
-        return opcao;
+
+
+        return lerInt("\nEscolha uma Opção: ");
     }
 
     public void exibirMensagem(String msg) {
         System.out.println(msg);
     }
 
-    //Sobrecarga
-    public void exibirMensagem(String titulo, String detalhe) {
+
+    public void exibirMensagem(String titulo, String detalhe) {    //Sobrecarga
         System.out.println("\n--- !!! ATENÇÃO: " + titulo + " !!! ---");
         System.out.println(detalhe);
         System.out.println("----------------------------------------");
@@ -45,9 +44,32 @@ public class LivrariaView {
             System.out.println("NENHUM PRODUTO FOI CADASTRADO.");
             return;
         }
+
         for (Produtos p : produtos) {
             System.out.println("---------------------------------");
-            System.out.println(p.obterDetalhes());
+
+            System.out.println("ID: " + p.getIdProdutos());
+            System.out.println("TITULO: " + p.getTitulo());
+            System.out.println("PRECO: R$ " + String.format("%.2f", p.getPreco()));
+            System.out.println("ESTOQUE: " + p.getEstoque() + " UN.");
+            System.out.println("PAGINAS: " + p.getNumPaginas());
+
+            if (p instanceof Livro) {
+                Livro l = (Livro) p;
+                System.out.println("AUTOR: " + l.getAutor());
+                System.out.println("EDITORA: " + l.getEditora());
+
+            } else if (p instanceof Hq) {
+                Hq h = (Hq) p;
+                System.out.println("ILUSTRADOR: " + h.getIlustrador());
+                System.out.println("VOLUME: " + h.getVolume());
+
+            } else if (p instanceof Revista) {
+                Revista r = (Revista) p;
+                System.out.println("EDITORA: " + r.getEditora());
+                System.out.println("EDICAO: " + r.getEdicao());
+                System.out.println("MES: " + r.getMesPublicacao());
+            }
         }
         System.out.println("---------------------------------");
     }
@@ -91,6 +113,9 @@ public class LivrariaView {
     public Cliente obterDadosDoCliente() {
         System.out.println("\n--- CADASTRO DE CLIENTE ---");
         Cliente cliente = new Cliente();
+
+        cliente.setIdCliente(lerInt("ID CLIENTE (Int): "));
+
         preencherDadosPessoa(cliente);
         cliente.setEnderecoEntrega(lerString("ENDERECO DE ENTREGA (String): "));
         return cliente;
@@ -99,6 +124,9 @@ public class LivrariaView {
     public Funcionario obterDadosDoFuncionario() {
         System.out.println("\n--- CADASTRO DE FUNCIONÁRIO ---");
         Funcionario funcionario = new Funcionario();
+
+        funcionario.setIdFuncionario(lerInt("ID FUNCIONARIO (Int): "));
+
         preencherDadosPessoa(funcionario);
         funcionario.setCargo(lerString("CARGO (String): "));
         funcionario.setSalario(lerDouble("SALARIO (R$)/(double): "));
@@ -145,44 +173,39 @@ public class LivrariaView {
     }
 
 
-    //reflexividade
-    public void exibirDetalhesDoObjeto(Object obj) {
-        System.out.println("\n-- REFLEXIVIDADE! Detalhes de " + obj.getClass().getSimpleName() + " - ");
-
-        for (Field atributo : obj.getClass().getDeclaredFields()) {
-            try {
-
-                atributo.setAccessible(true);
-
-                String nome = atributo.getName();
-                Object valor = atributo.get(obj);
-
-                System.out.println(nome + ": " + valor);
-
-            } catch (IllegalAccessException e) {
-                System.out.println("NAO FOI POSSIVEL ACESSAR O ATRIBUTO " + atributo.getName());
-            }
-        }
-        System.out.println("---------------------------------------------");
-    }
-
     private String lerString(String prompt) {
         System.out.print(prompt);
         return scanner.nextLine();
     }
 
     private int lerInt(String prompt) {
-        System.out.print(prompt);
-        int valor = scanner.nextInt();
-        scanner.nextLine();
-        return valor;
+        while (true) {
+            try {
+                System.out.print(prompt);
+                int valor = scanner.nextInt();
+                scanner.nextLine();
+                return valor;
+            } catch (java.util.InputMismatchException e) {
+
+                System.out.println("ERRO: ENTRADA INVALIDA! POR FAVOR, DIGITE APENAS NUMEROS INTEIROS.");
+                scanner.nextLine();
+            }
+        }
     }
 
     private double lerDouble(String prompt) {
-        System.out.print(prompt);
-        double valor = scanner.nextDouble();
-        scanner.nextLine();
-        return valor;
+        while (true) {
+            try {
+                System.out.print(prompt);
+                double valor = scanner.nextDouble();
+                scanner.nextLine();
+                return valor;
+            } catch (java.util.InputMismatchException e) {
+
+                System.out.println("ERRO: VALOR INVALIDO! DIGITE UM NUMERO DECIMAL (USE VIRGULA OU PONTO CONFORME SEU SISTEMA).");
+                scanner.nextLine();
+            }
+        }
     }
 
     private void preencherDadosProduto(Produtos p) {
@@ -199,4 +222,30 @@ public class LivrariaView {
         p.setEmail(lerString("EMAIL (String): "));
         p.setTelefone(lerString("TELEFONE (String): "));
     }
+
+
+
+
+    public void exibirListaClientes(List<Cliente> clientes) {
+        System.out.println("\n---- SELECIONE O CLIENTE ----");
+        for (Cliente c : clientes) {
+            System.out.println("ID: " + c.getIdCliente() + " | NOME: " + c.getNome() + " | CPF: " + c.getCpf());
+        }
+    }
+
+    public int obterIdClienteParaVenda() {
+        return lerInt("DIGITE O ID DO CLIENTE: ");
+    }
+
+    public void exibirListaFuncionarios(List<Funcionario> funcionarios) {
+        System.out.println("\n---- SELECIONE O FUNCIONARIO ----");
+        for (Funcionario f : funcionarios) {
+            System.out.println("ID: " + f.getIdFuncionario() + " | NOME: " + f.getNome() + " | CARGO: " + f.getCargo());
+        }
+    }
+
+    public int obterIdFuncionarioParaVenda() {
+        return lerInt("DIGITE O ID DO FUNCIONARIO: ");
+    }
+
 }
